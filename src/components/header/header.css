@@ -1,0 +1,59 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--ph-border);
+}
+
+.site-header .navbar-brand {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ph-text);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-header .brand-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--ph-primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  box-shadow: 0 6px 16px rgba(47, 109, 246, 0.35);
+}
+
+.site-header .nav-link {
+  font-weight: 500;
+  color: var(--ph-muted);
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem !important;
+}
+.site-header .nav-link:hover {
+  color: var(--ph-text);
+  background: var(--ph-surface-2);
+}
+.site-header .nav-link.active {
+  color: var(--ph-primary);
+  background: rgba(47, 109, 246, 0.1);
+}
+
+.header-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--ph-primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}

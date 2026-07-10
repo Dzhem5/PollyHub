@@ -1,0 +1,55 @@
+.home-hero {
+  padding: clamp(2.5rem, 6vw, 5rem) 0 3rem;
+  background:
+    radial-gradient(1200px 400px at 80% -10%, rgba(47, 109, 246, 0.12), transparent 60%),
+    var(--ph-bg);
+}
+.hero-title {
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--ph-muted);
+  max-width: 34rem;
+  margin-bottom: 1.75rem;
+}
+.hero-card {
+  box-shadow: var(--ph-shadow);
+}
+.mock-option {
+  display: grid;
+  grid-template-columns: 70px 1fr 44px;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+.mock-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--ph-surface-2);
+  position: relative;
+  overflow: hidden;
+}
+.mock-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: var(--w);
+  background: linear-gradient(90deg, var(--ph-primary), #5b8bff);
+  border-radius: 999px;
+}
+.home-features {
+  padding: 1rem 0 2rem;
+}
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  color: var(--ph-primary);
+  background: rgba(47, 109, 246, 0.1);
+}

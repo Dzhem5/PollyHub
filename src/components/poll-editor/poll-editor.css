@@ -1,0 +1,29 @@
+.poll-editor .option-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  align-items: center;
+}
+.poll-editor .option-row .drag-dot {
+  color: var(--ph-muted);
+}
+.poll-editor .switch-card {
+  border: 1px solid var(--ph-border);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  background: var(--ph-surface);
+}
+.poll-editor .switch-card .switch-title {
+  font-weight: 600;
+}
+.poll-editor .switch-card .switch-help {
+  font-size: 0.82rem;
+  color: var(--ph-muted);
+}
+.poll-editor .info-note {
+  font-size: 0.85rem;
+  background: rgba(47, 109, 246, 0.08);
+  color: var(--ph-primary-700);
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+}
