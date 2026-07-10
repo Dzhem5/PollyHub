@@ -1,0 +1,15 @@
+.history-item {
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.history-item .choice-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(16, 185, 129, 0.1);
+  color: #047857;
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
