@@ -1,0 +1,44 @@
+<div class="auth-wrap">
+  <div class="container">
+    <div class="auth-card card">
+      <div class="text-center mb-3">
+        <span class="brand-badge-lg"><i class="bi bi-bar-chart-fill"></i></span>
+        <h1 class="h3 mt-3 mb-1" data-auth-heading>Welcome back</h1>
+        <p class="section-muted mb-0" data-auth-sub>Sign in to vote and create polls.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="signin">Sign in</button>
+        <button class="auth-tab" data-tab="signup">Create account</button>
+      </div>
+
+      <form data-form="signin" class="mt-3">
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" name="email" required autocomplete="email" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" name="password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary w-100 py-2">Sign in</button>
+      </form>
+
+      <form data-form="signup" class="mt-3 d-none">
+        <div class="mb-3">
+          <label class="form-label">Display name</label>
+          <input type="text" class="form-control" name="displayName" required maxlength="60" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" name="email" required autocomplete="email" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" name="password" required minlength="6" autocomplete="new-password" />
+        </div>
+        <button type="submit" class="btn btn-primary w-100 py-2">Create account</button>
+      </form>
+    </div>
+  </div>
+</div>

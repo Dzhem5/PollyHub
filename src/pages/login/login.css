@@ -1,0 +1,41 @@
+.auth-wrap {
+  padding: clamp(2rem, 6vw, 4rem) 0;
+}
+.auth-card {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 2rem;
+  box-shadow: var(--ph-shadow);
+}
+.brand-badge-lg {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--ph-primary);
+  color: #fff;
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.6rem;
+  box-shadow: 0 10px 24px rgba(47, 109, 246, 0.35);
+}
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  background: var(--ph-surface-2);
+  border-radius: 12px;
+  padding: 0.25rem;
+}
+.auth-tab {
+  border: 0;
+  background: transparent;
+  border-radius: 9px;
+  padding: 0.5rem;
+  font-weight: 600;
+  color: var(--ph-muted);
+}
+.auth-tab.active {
+  background: #fff;
+  color: var(--ph-primary);
+  box-shadow: var(--ph-shadow-sm);
+}

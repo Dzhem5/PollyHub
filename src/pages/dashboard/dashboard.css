@@ -1,0 +1,17 @@
+.poll-card .card-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.poll-card .poll-desc {
+  color: var(--ph-muted);
+  font-size: 0.92rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.poll-card .poll-meta {
+  font-size: 0.8rem;
+  color: var(--ph-muted);
+}
