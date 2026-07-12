@@ -180,3 +180,13 @@ export async function uploadAvatar(file) {
   if (error) throw error;
   return path;
 }
+
+// Admin: all polls (RLS grants admins full visibility).
+export async function getAllPolls() {
+  const { data, error } = await supabase
+    .from("polls")
+    .select("*")
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return data ?? [];
+}
