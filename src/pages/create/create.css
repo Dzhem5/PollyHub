@@ -1,0 +1,8 @@
+.mypoll-item {
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.mypoll-item .actions .btn {
+  --bs-btn-padding-y: 0.3rem;
+  --bs-btn-padding-x: 0.6rem;
+}

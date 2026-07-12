@@ -76,3 +76,18 @@ export function initialsAvatar(name) {
     .join("");
   return initials || "?";
 }
+
+export function statusBadge(status) {
+  const map = {
+    approved: ["badge-approved", "bi-check-circle", "Approved"],
+    pending: ["badge-pending", "bi-hourglass-split", "Pending review"],
+    rejected: ["badge-rejected", "bi-x-circle", "Rejected"],
+  };
+  const [cls, icon, label] = map[status] || ["", "bi-dot", status];
+  return `<span class="badge-soft ${cls}"><i class="bi ${icon} me-1"></i>${label}</span>`;
+}
+
+// Simple promise-based confirm using window.confirm (kept dependency-free).
+export function confirmDialog(message) {
+  return Promise.resolve(window.confirm(message));
+}
