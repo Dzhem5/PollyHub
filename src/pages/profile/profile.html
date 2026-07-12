@@ -1,0 +1,37 @@
+<div class="container py-4 py-lg-5">
+  <div class="profile-layout">
+    <div class="card profile-card text-center p-4">
+      <div class="d-flex justify-content-center">
+        <div class="avatar-wrap">
+          <div class="avatar-lg" data-avatar></div>
+          <label class="avatar-edit" title="Change photo">
+            <i class="bi bi-camera-fill"></i>
+            <input type="file" accept="image/*" data-avatar-input hidden />
+          </label>
+        </div>
+      </div>
+      <h1 class="h4 mt-3 mb-0" data-name></h1>
+      <p class="section-muted" data-email></p>
+      <div class="stat-box">
+        <div class="stat-number" data-count>0</div>
+        <div class="stat-label">Polls answered</div>
+      </div>
+    </div>
+
+    <div class="card p-4">
+      <h2 class="h5 mb-3">Edit profile</h2>
+      <form data-profile-form>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Display name</label>
+          <input type="text" class="form-control" name="displayName" maxlength="60" required />
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Profile photo</label>
+          <input type="file" class="form-control" name="avatar" accept="image/*" />
+          <div class="form-text">JPG or PNG, up to a few MB.</div>
+        </div>
+        <button type="submit" class="btn btn-primary px-4">Save changes</button>
+      </form>
+    </div>
+  </div>
+</div>

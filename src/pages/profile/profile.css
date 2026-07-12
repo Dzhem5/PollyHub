@@ -1,0 +1,46 @@
+.profile-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (max-width: 768px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+}
+.avatar-wrap {
+  position: relative;
+  width: 96px;
+}
+.avatar-edit {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ph-primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 3px solid #fff;
+  box-shadow: var(--ph-shadow-sm);
+}
+.stat-box {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--ph-surface-2);
+}
+.stat-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--ph-primary);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--ph-muted);
+}
