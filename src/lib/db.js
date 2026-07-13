@@ -220,11 +220,21 @@ export async function updateProfile({ displayName, avatarUrl }) {
   if (error) throw error;
 }
 
+const MAX_AVATAR_BYTES = 500 * 1024; // 500 KB
+
 export async function uploadAvatar(file) {
   const user = getUser();
+  if (!file.type?.startsWith("image/")) {
+    throw new Error("Please choose an image file.");
+  }
+  if (file.size > MAX_AVATAR_BYTES) {
+    throw new Error("Image is too large. Maximum size is 500 KB.");
+  }
   const ext = file.name.split(".").pop();
   const path = `${user.id}/avatar-${Date.now()}.${ext}`;
-  const { error } = await supabase.storage.from("avatars").upload(path, file, { upsert: true });
+  const { error } = await supabase.storage
+    .from("avatars")
+    .upload(path, file, { upsert: true, contentType: file.type });
   if (error) throw error;
   return path;
 }
