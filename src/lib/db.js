@@ -54,6 +54,7 @@ export async function getMyPolls() {
     .from("polls")
     .select("*")
     .eq("created_by", user.id)
+    .eq("source", "user")
     .order("created_at", { ascending: false });
   if (error) throw error;
   return data ?? [];
