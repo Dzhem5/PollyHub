@@ -4,7 +4,7 @@ import { openPollEditor } from "../../components/poll-editor/poll-editor.js";
 import {
   getPendingPolls,
   getAllPolls,
-  getPollOptions,
+  getPollQuestions,
   createPoll,
   updatePoll,
   deletePoll,
@@ -44,7 +44,7 @@ export async function render(container) {
       return;
     }
 
-    const optionsList = await Promise.all(polls.map((p) => getPollOptions(p.id)));
+    const questionsList = await Promise.all(polls.map((p) => getPollQuestions(p.id)));
 
     pendingPanel.innerHTML = polls
       .map(
@@ -52,14 +52,14 @@ export async function render(container) {
       <div class="card admin-item">
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
           <div class="pe-3">
-            <div class="mb-2">${statusBadge(p.status)} <span class="badge-soft ms-1"><i class="bi bi-person me-1"></i>User poll</span></div>
+            <div class="mb-2">${statusBadge(p.status)} <span class="badge-soft ms-1"><i class="bi bi-person me-1"></i>User survey</span> <span class="badge-soft ms-1"><i class="bi bi-list-check me-1"></i>${questionsList[i].length} question${questionsList[i].length === 1 ? "" : "s"}</span></div>
             <h3 class="h6 mb-1">${esc(p.title)}</h3>
             ${p.description ? `<p class="section-muted small mb-0">${esc(p.description)}</p>` : ""}
           </div>
           <div class="section-muted small">${formatDate(p.created_at)}</div>
         </div>
         <div class="options-preview">
-          ${optionsList[i].map((o) => `<span class="option-chip">${esc(o.text)}</span>`).join("")}
+          ${questionsList[i].map((q) => `<span class="option-chip"><i class="bi bi-dot"></i>${esc(q.text)}</span>`).join("")}
         </div>
         <div class="d-flex flex-wrap gap-2 mt-3">
           <button class="btn btn-sm btn-success" data-approve="${p.id}"><i class="bi bi-check2 me-1"></i>Approve</button>
@@ -135,14 +135,17 @@ export async function render(container) {
   async function onEdit(id, refresh) {
     const polls = await getAllPolls();
     const poll = polls.find((p) => p.id === id);
-    const options = await getPollOptions(id);
+    const questions = await getPollQuestions(id);
     const values = await openPollEditor({
-      heading: "Edit poll",
+      heading: "Edit survey",
       isAdmin: true,
       values: {
         title: poll.title,
         description: poll.description,
-        options: options.map((o) => o.text),
+        questions: questions.map((q) => ({
+          text: q.text,
+          options: q.poll_options.map((o) => o.text),
+        })),
         isAnonymous: poll.is_anonymous,
         resultsPublic: poll.results_public,
       },
@@ -169,7 +172,7 @@ export async function render(container) {
   }
 
   async function onNew() {
-    const values = await openPollEditor({ heading: "Create poll", isAdmin: true });
+    const values = await openPollEditor({ heading: "Create survey", isAdmin: true });
     if (!values) return;
     try {
       await createPoll(values);

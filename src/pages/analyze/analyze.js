@@ -1,6 +1,6 @@
 import "./analyze.css";
 import analyzeHtml from "./analyze.html?raw";
-import { getPublicResultPolls, getPollResults } from "../../lib/db.js";
+import { getPublicResultPolls, getPollResults, groupResultsByQuestion } from "../../lib/db.js";
 import { esc } from "../../lib/ui.js";
 
 export async function render(container) {
@@ -14,7 +14,7 @@ export async function render(container) {
       <div class="empty-state">
         <i class="bi bi-graph-up"></i>
         <h2 class="h5 mt-3">No public results yet</h2>
-        <p class="mb-0">When creators make their poll results public, they'll appear here.</p>
+        <p class="mb-0">When creators make their survey results public, they'll appear here.</p>
       </div>`;
     return;
   }
@@ -23,8 +23,11 @@ export async function render(container) {
 
   list.innerHTML = polls
     .map((p, idx) => {
-      const results = resultsList[idx];
-      const total = results.reduce((s, r) => s + Number(r.vote_count), 0);
+      const questions = groupResultsByQuestion(resultsList[idx]);
+      const surveyTotal = questions.reduce(
+        (s, q) => s + q.options.reduce((qs, o) => qs + o.count, 0),
+        0,
+      );
       return `
       <div class="card analyze-item">
         <div class="d-flex justify-content-between align-items-start mb-3">
@@ -32,23 +35,35 @@ export async function render(container) {
             <h3 class="h5 mb-1">${esc(p.title)}</h3>
             ${p.description ? `<p class="section-muted small mb-0">${esc(p.description)}</p>` : ""}
           </div>
-          <span class="badge-soft total-pill">${total} vote${total === 1 ? "" : "s"}</span>
+          <span class="badge-soft total-pill">${surveyTotal} vote${surveyTotal === 1 ? "" : "s"}</span>
         </div>
         ${
-          results.length
-            ? results
-                .map((r) => {
-                  const pct = total ? Math.round((Number(r.vote_count) / total) * 100) : 0;
+          questions.length
+            ? questions
+                .map((q, qi) => {
+                  const total = q.options.reduce((s, o) => s + o.count, 0);
                   return `
-            <div class="result-row">
-              <div class="result-top d-flex justify-content-between mb-1">
-                <span>${esc(r.option_text)}</span><b>${pct}%</b>
-              </div>
-              <div class="result-track"><div class="result-fill" style="width:${pct}%"></div></div>
-            </div>`;
+              <div class="analyze-question">
+                <div class="analyze-qhead">
+                  <span class="analyze-qnum">Q${qi + 1}</span>
+                  <span class="fw-semibold">${esc(q.text)}</span>
+                </div>
+                ${q.options
+                  .map((o) => {
+                    const pct = total ? Math.round((o.count / total) * 100) : 0;
+                    return `
+                  <div class="result-row">
+                    <div class="result-top d-flex justify-content-between mb-1">
+                      <span>${esc(o.text)}</span><b>${pct}%</b>
+                    </div>
+                    <div class="result-track"><div class="result-fill" style="width:${pct}%"></div></div>
+                  </div>`;
+                  })
+                  .join("")}
+              </div>`;
                 })
                 .join("")
-            : '<p class="section-muted mb-0">No options.</p>'
+            : '<p class="section-muted mb-0">No questions.</p>'
         }
       </div>`;
     })

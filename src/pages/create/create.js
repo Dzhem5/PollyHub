@@ -3,7 +3,7 @@ import createHtml from "./create.html?raw";
 import { openPollEditor } from "../../components/poll-editor/poll-editor.js";
 import {
   getMyPolls,
-  getPollOptions,
+  getPollQuestions,
   createPoll,
   updatePoll,
   deletePoll,
@@ -61,7 +61,7 @@ export async function render(container) {
   }
 
   async function onNew() {
-    const values = await openPollEditor({ heading: "Create a poll", isAdmin: false });
+    const values = await openPollEditor({ heading: "Create a survey", isAdmin: false });
     if (!values) return;
     try {
       await createPoll(values);
@@ -75,14 +75,17 @@ export async function render(container) {
   async function onEdit(id) {
     const polls = await getMyPolls();
     const poll = polls.find((p) => p.id === id);
-    const options = await getPollOptions(id);
+    const questions = await getPollQuestions(id);
     const values = await openPollEditor({
-      heading: "Edit poll",
+      heading: "Edit survey",
       isAdmin: false,
       values: {
         title: poll.title,
         description: poll.description,
-        options: options.map((o) => o.text),
+        questions: questions.map((q) => ({
+          text: q.text,
+          options: q.poll_options.map((o) => o.text),
+        })),
         resultsPublic: poll.results_public,
       },
     });

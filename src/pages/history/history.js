@@ -23,18 +23,19 @@ export async function render(container) {
   list.innerHTML = history
     .map((h) => {
       const poll = h.polls ?? {};
+      const question = h.poll_questions?.text ?? "";
       const choice = h.poll_options?.text ?? "—";
       return `
       <div class="card history-item">
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
           <div class="pe-3">
-            <h3 class="h6 mb-1">${esc(poll.title ?? "Poll")}</h3>
-            ${poll.description ? `<p class="section-muted small mb-2">${esc(poll.description)}</p>` : ""}
+            <h3 class="h6 mb-1">${esc(poll.title ?? "Survey")}</h3>
+            ${question ? `<p class="section-muted small mb-2"><i class="bi bi-chat-left-text me-1"></i>${esc(question)}</p>` : ""}
             <span class="choice-pill"><i class="bi bi-check2-circle"></i>You chose: ${esc(choice)}</span>
           </div>
           <div class="text-end">
             <div class="section-muted small mb-2">${formatDate(h.created_at)}</div>
-            <a href="/polls/${h.poll_id}" class="btn btn-sm btn-outline-primary" data-link>View poll</a>
+            <a href="/polls/${h.poll_id}" class="btn btn-sm btn-outline-primary" data-link>View survey</a>
           </div>
         </div>
       </div>`;

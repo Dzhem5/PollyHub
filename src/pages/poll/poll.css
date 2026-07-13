@@ -43,3 +43,29 @@
 .result-row.mine .result-fill {
   background: linear-gradient(90deg, #10b981, #34d399);
 }
+.question-card .question-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.question-card .question-index {
+  flex: 0 0 auto;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--ph-primary);
+  background: rgba(47, 109, 246, 0.1);
+  border-radius: 8px;
+  padding: 0.3rem 0.5rem;
+  line-height: 1.2;
+}
+.survey-progress .result-track {
+  height: 8px;
+  background: var(--ph-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.survey-progress .result-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ph-primary), #6ea0ff);
+  transition: width 0.3s ease;
+}
