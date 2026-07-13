@@ -21,22 +21,29 @@ export function renderHeader(container) {
     linkItem("/create", "Create Your Own", path),
     linkItem("/history", "History", path),
     linkItem("/analyze", "Results", path),
+    linkItem("/profile", "Profile", path),
     admin ? linkItem("/admin", "Admin", path) : "",
   ].join("");
 
   const rightSide = authed
     ? `
-      <div class="dropdown">
-        <button class="btn btn-link p-0 border-0 dropdown-toggle d-flex align-items-center gap-2 text-decoration-none"
-                type="button" data-bs-toggle="dropdown" aria-expanded="false">
-          <span class="header-avatar" id="header-avatar">${esc(initialsAvatar(profile?.display_name))}</span>
-          <span class="d-none d-sm-inline fw-semibold text-body">${esc(profile?.display_name ?? "Account")}</span>
+      <div class="d-flex align-items-center gap-2">
+        <div class="dropdown">
+          <button class="btn btn-link p-0 border-0 dropdown-toggle d-flex align-items-center gap-2 text-decoration-none"
+                  type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="header-avatar" id="header-avatar">${esc(initialsAvatar(profile?.display_name))}</span>
+            <span class="d-none d-sm-inline fw-semibold text-body">${esc(profile?.display_name ?? "Account")}</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+            <li><a class="dropdown-item" href="/profile" data-link><i class="bi bi-person me-2"></i>Profile</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li><button class="dropdown-item text-danger" id="logout-btn"><i class="bi bi-box-arrow-right me-2"></i>Sign out</button></li>
+          </ul>
+        </div>
+        <button class="btn btn-outline-secondary d-flex align-items-center gap-2" id="logout-btn-visible">
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Sign out</span>
         </button>
-        <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
-          <li><a class="dropdown-item" href="/profile" data-link><i class="bi bi-person me-2"></i>Profile</a></li>
-          <li><hr class="dropdown-divider" /></li>
-          <li><button class="dropdown-item text-danger" id="logout-btn"><i class="bi bi-box-arrow-right me-2"></i>Sign out</button></li>
-        </ul>
       </div>`
     : `<a href="/login" class="btn btn-primary px-3" data-link>Sign in</a>`;
 
@@ -60,14 +67,13 @@ export function renderHeader(container) {
       </div>
     </nav>`;
 
-  const logoutBtn = container.querySelector("#logout-btn");
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", async () => {
-      await signOut();
-      navigate("/", true);
-      window.dispatchEvent(new CustomEvent("session:changed"));
-    });
-  }
+  const handleLogout = async () => {
+    await signOut();
+    navigate("/", true);
+    window.dispatchEvent(new CustomEvent("session:changed"));
+  };
+  container.querySelector("#logout-btn")?.addEventListener("click", handleLogout);
+  container.querySelector("#logout-btn-visible")?.addEventListener("click", handleLogout);
 
   // Load avatar image asynchronously (private bucket -> signed URL).
   if (authed && profile?.avatar_url) {
